@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.20)
+project(yw-xqlog LANGUAGES CXX)
+
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_executable(yw-xqlog main.cpp)
+target_compile_features(yw-xqlog PRIVATE cxx_std_23)
+
+if(MINGW)
+  target_link_options(yw-xqlog PRIVATE -municode -static)
+elseif(NOT WIN32)
+  find_package(Iconv REQUIRED)
+  target_link_libraries(yw-xqlog PRIVATE Iconv::Iconv)
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_options(yw-xqlog PRIVATE -static-libstdc++ -static-libgcc)
+  endif()
+endif()

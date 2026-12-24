@@ -1,0 +1,6 @@
+build/
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
