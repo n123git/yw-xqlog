@@ -6,17 +6,28 @@
 [![Downloads](https://img.shields.io/github/downloads/n123git/yw-xqlog/total)](../../releases)
 [![Issues](https://img.shields.io/github/issues/n123git/yw-xqlog)](../../issues)
 
-A `code.ips` patch restoring DebugPrint functionality (XQ instruction 500) to Yo-kai Watch 2: Psychic Specters (EUR), along with `yw-xqlog`, an optional tool for more accurate viewing on emulator.
-You can use the patch by itself, but `yw-xqlog` is recommended for reading the output if you're using an emulator.
+A set of `code.ips` patches restoring DebugPrint functionality (XQ instruction 500) for supported Yo-kai Watch games, along with `yw-xqlog`, an optional tool for more accurate viewing on emulator.
+You can use a patch by itself, but `yw-xqlog` is recommended for reading the output if you're using an emulator.
 
 > [!TIP]
 > The game's Japanese text is often written in such a way that rubbish will be shown instead without `yw-xqlog` (encoded as CP932).
 > `yw-xqlog` automatically detects and handles this for you.
 
+## Supported games
+
+| Game                             | Region / version    | TitleID            | Patch                              |
+| -------------------------------- | ------------------- | ------------------ | ---------------------------------- |
+| Yo-kai Watch 2: Psychic Specters | EUR                 | `00040000001B2900` | `patches/yw2-ps-eur/code.ips`      |
+| Yo-kai Watch 2: Psychic Specters | NA                  | `00040000001B2700` | `patches/yw2-ps-na/code.ips`       |
+| Yo-kai Watch 3                   | EUR (English, v1.0) | `00040000001D6800` | `patches/yw3-eur-en-v1.0/code.ips` |
+| Yo-kai Watch 3                   | NA (v1.0)           | `00040000001D6700` | `patches/yw3-na-v1.0/code.ips`     |
+
+> [!IMPORTANT]
+> Make sure your game, region, language and version match the patch you choose. In particular, the Yo-kai Watch 3 patches are for v1.0 only, and the EUR patch is for the English version (`00040000001D6800`) only. Other EUR languages have different TitleIDs.
+
 ## Requirements
 
-- A copy of Yo-kai Watch 2: Psychic Specters (EUR)
-  - The TitleID should be `00040000001B2900`.
+- A copy of one of the supported games and versions listed above.
 - On a 3DS: Luma3DS with game patching enabled (and NTR CFW for debugging, otherwise you won't be able to see the logs).
 - On an emulator: nothing.
 - To run `yw-xqlog`: you must be running either Windows (x64/x86), or Linux x64. Prebuilt binaries are attached to releases, or you can build from source.
@@ -28,7 +39,11 @@ You can use the patch by itself, but `yw-xqlog` is recommended for reading the o
 
 ### On 3DS (Luma3DS)
 
-1. Copy `code.ips` to your SD card as:
+1. Copy the `code.ips` from the matching patch folder to your SD card as:
+   ```path
+   sdmc:/luma/titles/<TitleID>/code.ips
+   ```
+   For example, for Yo-kai Watch 2: Psychic Specters (EUR), use:
    ```path
    sdmc:/luma/titles/00040000001B2900/code.ips
    ```
@@ -42,17 +57,18 @@ You can use the patch by itself, but `yw-xqlog` is recommended for reading the o
 ### On emulator (Azahar/AzaharPlus)
 
 1. Find the emulator's user folder. On PC, click File > Open Azahar Folder. <!-- TODO: cover mobile -->
-2. Copy `code.ips` into:
+2. Copy the `code.ips` from the matching patch folder into:
    ```text
-   <USER>/load/mods/00040000001B2900/code.ips
+   <USER>/load/mods/<TitleID>/code.ips
    ```
-   Note: if `load/mods/00040000001B2900/exefs/code.ips` already exists, Azahar loads that file instead of the one above and ignores the outside copy. Merge the patches into a single `exefs/code.ips`, or temporarily remove the existing one while using this mod.
+   Use the TitleID from the table above.
+   Note: if `<USER>/load/mods/<TitleID>/exefs/code.ips` already exists, Azahar loads that file instead of the one above and ignores the outside copy. Merge the patches into a single `exefs/code.ips`, or temporarily remove the existing one while using this mod.
 3. Enable log output if not already enabled (see the next section for a guide on how to do this).
 4. Restart the game (if open).
 5. Run `yw-xqlog`, if you wish to use it.
 
 > [!IMPORTANT]
-> If it doesn't work, make *sure* your TitleID is `00040000001B2900` and not another variation or typo.
+> If it doesn't work, make *sure* your game, region, language, version and TitleID match the patch you chose. You can check the TitleID against the table above.
 
 ### Enable log output
 
@@ -80,7 +96,7 @@ Or like so on Linux:
 
 #### Without yw-xqlog
 
-You still need the patch and the two emulator settings above, but you can open the emulator log directly.
+You still need the matching patch and the emulator settings above, but you can open the emulator log directly.
 In Azahar, access this through Emulation > Configure... > Debug > Show Log output in Console. Then, click Open Log Location in the same panel.
 
 Ensure you ignore any lines which don't have `XQ500` in them.
@@ -112,8 +128,8 @@ cmake --build build/linux-x64
 The binary is written to `build/linux-x64/yw-xqlog`.
 
 ## Q/A & Roadmap
-- Will you add support for other games, and localisations? I plan to, yes.
-- Can this work with other mods, and patches? Usually, yes, that's why I opted for this `code.ips` patch, rather than a plugin.
+- Will you add support for other games, and localisations? More games and localisations are planned, yes.
+- Can this work with other mods, and patches? Usually, yes, that's why I opted for these `code.ips` patches, rather than a plugin.
 - Will you add macOS support to `yw-xqlog`? Unless someone asks for it specifically, no, if you don't have one it is really annoying to develop and test them.
 - Will you restore CExpression DebugPrint? Yes, I plan to.
 - Will you restore any other debug features? That is not the intended scope of this project, although, if you have any in particular, feel free to make an Issue describing it! No guarantees though - I *am* really lazy!
