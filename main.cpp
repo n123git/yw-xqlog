@@ -303,7 +303,7 @@ static void run(const std::vector<fs::path>& args) {
   const bool show_all = answer == "y" || answer == "Y"; // otherwise we assume no, realistically you aren't going to want this most of the time 
   std::cout << "Following " << log.name << ": " << utf8(log.path) << '\n'
             << "If nothing shows, add Debug.Emulated:Debug to log_filter.\n" // then make an Issue/DM me (after you double check you read the README)
-            << "If the output is laggy, try enabling both instant_debug_log and Flush output log on every message.\n\n"; // ^
+            << "If the output is laggy, try enabling Flush output log on every message.\n\n"; // ^
   follow(log.path, Printer(show_all));
 }
 
