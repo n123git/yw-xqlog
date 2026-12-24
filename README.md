@@ -7,7 +7,7 @@
 [![Issues](https://img.shields.io/github/issues/n123git/yw-xqlog)](../../issues)
 
 A set of `code.ips` patches restoring DebugPrint functionality (XQ instruction 500) for supported Yo-kai Watch games, along with `yw-xqlog`, an optional tool for more accurate viewing on emulator.
-You can use a patch by itself, but `yw-xqlog` is recommended for reading the output if you're using an emulator.
+You can use any of the patches by themselves, but I recommend `yw-xqlog` for reading the output if you're using an emulator. 
 
 > [!TIP]
 > The game's Japanese text is often written in such a way that rubbish will be shown instead without `yw-xqlog` (encoded as CP932).
